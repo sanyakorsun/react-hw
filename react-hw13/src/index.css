@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* ===== Теми: CSS-змінні ===== */
+:root {
+  --bg-page: #f0f2f5;
+  --text-main: #2c3e50;
+  --surface: #ffffff;
+  --surface-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  --turn-text: #34495e;
+  --accent: #007bff;
+  --accent-hover: #0056b3;
+  --title-gradient: linear-gradient(45deg, #2c3e50, #3498db);
+  --x-color: #e74c3c;
+  --o-color: #007bff;
+  --timer-text: #475569;
+  --timer-badge-text: #0f172a;
+  --timer-badge-bg: #e2e8f0;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0f172a;
+  --text-main: #e2e8f0;
+  --surface: #1e293b;
+  --surface-shadow: 0 2px 15px rgba(0, 0, 0, 0.6);
+  --turn-text: #f1f5f9;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --title-gradient: linear-gradient(45deg, #93c5fd, #c4b5fd);
+  --x-color: #f87171;
+  --o-color: #60a5fa;
+  --timer-text: #cbd5e1;
+  --timer-badge-text: #f1f5f9;
+  --timer-badge-bg: #334155;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: Arial, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.game {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1.title {
+  color: var(--text-main);
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  background: var(--title-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 10px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 300px;
+  margin: 0 auto;
+}
+
+.cell {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  aspect-ratio: 1;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.x-mark {
+  color: var(--x-color);
+  text-shadow: 2px 2px 4px rgba(231, 76, 60, 0.2);
+}
+
+.o-mark {
+  color: var(--o-color);
+  text-shadow: 2px 2px 4px rgba(52, 152, 219, 0.2);
+}
+
+.cell:hover {
+  background-color: #f8f9fa;
+  transform: scale(1.05);
+}
+
+.cell.winner {
+  background: linear-gradient(45deg, #2ecc71, #27ae60);
+  color: white !important;
+  animation: winPulse 1.5s ease-in-out infinite;
+  border: 2px solid #27ae60;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2) !important;
+  transform: scale(1.05);
+}
+
+.cell.winner:hover {
+  transform: scale(1.05);
+  background: linear-gradient(45deg, #27ae60, #2ecc71);
+}
+
+.turn {
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+  color: var(--turn-text);
+  padding: 10px 20px;
+  background-color: var(--surface);
+  border-radius: 30px;
+  box-shadow: var(--surface-shadow);
+  display: inline-block;
+  font-weight: 500;
+  transition: transform 0.3s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.turn span.x-mark {
+  color: var(--x-color);
+  font-weight: 700;
+}
+.turn span.o-mark {
+  color: var(--o-color);
+  font-weight: 700;
+}
+
+.turn:hover {
+  transform: translateY(-2px);
+}
+
+.reset,
+.theme-toggle {
+  padding: 10px 20px;
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.reset {
+  margin-top: 20px;
+}
+
+.theme-toggle {
+  margin-bottom: 16px;
+}
+
+.reset:hover,
+.theme-toggle:hover {
+  background-color: var(--accent-hover);
+}
+
+@keyframes winPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(46, 204, 113, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+  }
+}
+
+
+/* Стилізація блоку таймера */
+.timer {
+  margin-bottom: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--timer-text);
+}
+
+.timer span {
+  font-family: monospace;
+  font-size: 1.2rem;
+  color: var(--timer-badge-text);
+  background-color: var(--timer-badge-bg);
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-left: 6px;
+}
