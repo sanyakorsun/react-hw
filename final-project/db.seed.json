@@ -1,0 +1,136 @@
+{
+  "books": [
+    {
+      "id": "1",
+      "title": "Кобзар",
+      "author": "Тарас Шевченко",
+      "year": 1840,
+      "publisher": "Видавництво Старого Лева",
+      "pages": 704,
+      "copies": 2
+    },
+    {
+      "id": "2",
+      "title": "Лісова пісня",
+      "author": "Леся Українка",
+      "year": 1911,
+      "publisher": "А-БА-БА-ГА-ЛА-МА-ГА",
+      "pages": 160,
+      "copies": 1
+    },
+    {
+      "id": "3",
+      "title": "Тіні забутих предків",
+      "author": "Михайло Коцюбинський",
+      "year": 1911,
+      "publisher": "Фоліо",
+      "pages": 144,
+      "copies": 2
+    },
+    {
+      "id": "4",
+      "title": "Захар Беркут",
+      "author": "Іван Франко",
+      "year": 1883,
+      "publisher": "Основи",
+      "pages": 256,
+      "copies": 0
+    },
+    {
+      "id": "5",
+      "title": "Тигролови",
+      "author": "Іван Багряний",
+      "year": 1944,
+      "publisher": "Ранок",
+      "pages": 432,
+      "copies": 4
+    },
+    {
+      "id": "6",
+      "title": "Чорна рада",
+      "author": "Пантелеймон Куліш",
+      "year": 1857,
+      "publisher": "Знання",
+      "pages": 384,
+      "copies": 2
+    }
+  ],
+  "visitors": [
+    {
+      "id": "1",
+      "fullName": "Іваненко Олена Петрівна",
+      "phone": "050 123-45-67"
+    },
+    {
+      "id": "2",
+      "fullName": "Петренко Андрій Миколайович",
+      "phone": "093 765-43-21"
+    },
+    {
+      "id": "3",
+      "fullName": "Коваль Марія Ігорівна",
+      "phone": "067 111-22-33"
+    },
+    {
+      "id": "4",
+      "fullName": "Бондаренко Сергій Олексійович",
+      "phone": "096 555-66-77"
+    },
+    {
+      "id": "5",
+      "fullName": "Мельник Ірина Василівна",
+      "phone": "063 999-88-77"
+    }
+  ],
+  "cards": [
+    {
+      "id": "1",
+      "visitorId": "1",
+      "bookId": "1",
+      "borrowDate": "2026-11-03",
+      "returnDate": "2026-11-10"
+    },
+    {
+      "id": "2",
+      "visitorId": "2",
+      "bookId": "1",
+      "borrowDate": "2026-11-05",
+      "returnDate": null
+    },
+    {
+      "id": "3",
+      "visitorId": "1",
+      "bookId": "3",
+      "borrowDate": "2026-11-12",
+      "returnDate": "2026-11-19"
+    },
+    {
+      "id": "4",
+      "visitorId": "3",
+      "bookId": "4",
+      "borrowDate": "2026-11-15",
+      "returnDate": null
+    },
+    {
+      "id": "5",
+      "visitorId": "4",
+      "bookId": "2",
+      "borrowDate": "2026-11-18",
+      "returnDate": null
+    },
+    {
+      "id": "6",
+      "visitorId": "1",
+      "bookId": "2",
+      "borrowDate": "2026-11-20",
+      "returnDate": "2026-11-25"
+    },
+    {
+      "id": "7",
+      "visitorId": "2",
+      "bookId": "6",
+      "borrowDate": "2026-11-22",
+      "returnDate": null
+    }
+  ]
+}
